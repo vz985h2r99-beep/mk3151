@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>フォームへ移動中</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 32px 16px; line-height: 1.7; }
+    a { display: inline-block; margin-top: 12px; padding: 12px 20px; border-radius: 8px; background: #1a73e8; color: #fff; text-decoration: none; }
+  </style>
+  <script>
+    const urls = [
+      "https://docs.google.com/forms/d/e/1FAIpQLSeJWesJlcPX09JqN7oO7p2o8PMJg9lKH6nRpszUn1AmfO2xmQ/viewform?usp=dialog",
+      "https://docs.google.com/forms/d/e/1FAIpQLScVNyJXZjRw-6XbkIgP1KIOczSv5yE8Dh3CwKXNrFc-rmbFTw/viewform?usp=dialog",
+      "https://docs.google.com/forms/d/e/1FAIpQLSfF9lNU529QPTPlwUbs1Bc3a1ynS54Br57Fj9RKlnuHQvs3Ow/viewform?usp=dialog"
+    ];
+    location.replace(urls[Math.floor(Math.random() * urls.length)]);
+  </script>
+</head>
+<body>
+  <p>アンケートフォームへ移動しています...</p>
+  <noscript>
+    <p>JavaScriptを有効にするか、下のリンクから開いてください。</p>
+  </noscript>
+  <a id="fallback" href="#">フォームを開く</a>
+  <script>
+    document.getElementById("fallback").href = urls[Math.floor(Math.random() * urls.length)];
+  </script>
+</body>
+</html>
