@@ -6,25 +6,32 @@
   <title>フォームへ移動中</title>
   <style>
     body { font-family: sans-serif; text-align: center; padding: 32px 16px; line-height: 1.7; }
-    a { display: inline-block; margin-top: 12px; padding: 12px 20px; border-radius: 8px; background: #1a73e8; color: #fff; text-decoration: none; }
   </style>
+</head>
+<body>
+  <p>アンケートフォームへ移動しています...</p>
   <script>
-    const urls = [
+    const GAS_URL = "https://script.google.com/macros/s/ここに自分のID/exec";
+    const FALLBACK_URLS = [
       "https://docs.google.com/forms/d/e/1FAIpQLSeJWesJlcPX09JqN7oO7p2o8PMJg9lKH6nRpszUn1AmfO2xmQ/viewform?usp=dialog",
       "https://docs.google.com/forms/d/e/1FAIpQLScVNyJXZjRw-6XbkIgP1KIOczSv5yE8Dh3CwKXNrFc-rmbFTw/viewform?usp=dialog",
       "https://docs.google.com/forms/d/e/1FAIpQLSfF9lNU529QPTPlwUbs1Bc3a1ynS54Br57Fj9RKlnuHQvs3Ow/viewform?usp=dialog"
     ];
-    location.replace(urls[Math.floor(Math.random() * urls.length)]);
-  </script>
-</head>
-<body>
-  <p>アンケートフォームへ移動しています...</p>
-  <noscript>
-    <p>JavaScriptを有効にするか、下のリンクから開いてください。</p>
-  </noscript>
-  <a id="fallback" href="#">フォームを開く</a>
-  <script>
-    document.getElementById("fallback").href = urls[Math.floor(Math.random() * urls.length)];
+
+    (async () => {
+      try {
+        const res = await fetch(GAS_URL, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.url) {
+          location.replace(data.url);
+          return;
+        }
+      } catch (e) {
+        // 通信エラー時はフォールバック
+      }
+      const fallback = FALLBACK_URLS[Math.floor(Math.random() * FALLBACK_URLS.length)];
+      location.replace(fallback);
+    })();
   </script>
 </body>
 </html>
